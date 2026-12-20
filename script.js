@@ -233,7 +233,7 @@ function loadQuestion() {
     if (isVertical) {
         displayArea.innerHTML = `
 				<div class="flex flex-col items-center justify-center py-2 w-full">
-					<div class="flex flex-col items-end font-mono text-4xl sm:text-5xl font-extrabold text-purple-900 border-b-4 border-purple-800 pb-2 px-6 relative tracking-widest min-w-[130px]">
+					<div class="flex flex-col items-end font-mono text-4xl sm:text-4xl font-extrabold text-purple-900 border-b-4 border-purple-800 pb-2 px-6 relative tracking-widest min-w-[130px]">
 						<span class="absolute left-1 top-1/2 -translate-y-1/2 text-3xl sm:text-4xl text-purple-600 font-bold">${currentProblem.operator}</span>
 						<span class="leading-tight">${currentProblem.num1}</span>
 						<span class="leading-tight">${currentProblem.num2}</span>
@@ -242,10 +242,10 @@ function loadQuestion() {
 					<!-- Hai o dap an nam ngang, can giua duoi cot so -->
 					<div class="mt-4 flex flex-row items-center justify-center gap-2 w-full">
 						<span id="answer-tens"
-							class="w-12 h-14 shrink-0 flex items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-4xl font-extrabold text-purple-900 border-b-4 border-purple-800">
+							class="w-10 h-14 shrink-0 flex items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-4xl font-extrabold text-purple-900 border-b-4 border-purple-800">
 						</span>
 						<span id="answer-ones"
-							class="w-12 h-14 shrink-0 flex items-center justify-center rounded-xl border-2 border-purple-500 bg-purple-50 text-4xl font-extrabold text-purple-900 border-b-4 border-purple-800 ring-2 ring-purple-200">
+							class="w-10 h-14 shrink-0 flex items-center justify-center rounded-xl border-2 border-purple-500 bg-purple-50 text-4xl font-extrabold text-purple-900 border-b-4 border-purple-800 ring-2 ring-purple-200">
 						</span>
 					</div>
 				</div>
@@ -598,3 +598,14 @@ function goHome() {
 
 
 
+function openDonate(){
+  const overlay=document.getElementById("donateOverlay");
+  if(overlay) overlay.classList.add("show");
+}
+function closeDonate(){
+  const overlay=document.getElementById("donateOverlay");
+  if(overlay) overlay.classList.remove("show");
+}
+document.addEventListener("keydown",function(event){
+  if(event.key==="Escape") closeDonate();
+});
