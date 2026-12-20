@@ -206,6 +206,26 @@
             </div>
         </div>
     </div>
+	
+	<button type="button" class="donate-float" onclick="openDonate()"
+			aria-label="Mở mã QR ủng hộ">
+	  ☕ Mời cafe
+	</button>
+
+	<div id="donateOverlay" class="donate-overlay"
+		 role="dialog" aria-modal="true" aria-labelledby="donateTitle"
+		 onclick="if(event.target===this) closeDonate()">
+	  <div class="donate-dialog">
+		<button type="button" class="donate-close"
+				onclick="closeDonate()" aria-label="Đóng">×</button>
+		<h2 id="donateTitle">☕ Mời mình một ly cà phê</h2>
+		<p>Cảm ơn bạn đã ủng hộ để mình có thêm động lực phát triển ứng dụng!</p>
+		<img class="donate-qr" src="qr-ung-ho.png"
+			 alt="Mã QR Agribank để ủng hộ">
+		<p><b>Xin chân thành cảm ơn! ❤️</b></p>
+	  </div>
+	</div>
+
 
     <!-- External Script File -->
     <script src="script.js"></script>
